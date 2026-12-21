@@ -16,12 +16,16 @@ export async function startServer({ storeFactory = createStore, production = fal
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'same-origin');
-    if (
-      req.method !== 'GET' &&
-      req.headers.origin &&
-      new URL(req.headers.origin).host !== req.headers.host
-    )
-      return res.status(403).json({ error: 'Cross-origin writes are not allowed.' });
+    if (req.method !== 'GET' && req.headers.origin) {
+      let originHost = null;
+      try {
+        originHost = new URL(req.headers.origin).host;
+      } catch {
+        return res.status(403).json({ error: 'Cross-origin writes are not allowed.' });
+      }
+      if (originHost !== req.headers.host)
+        return res.status(403).json({ error: 'Cross-origin writes are not allowed.' });
+    }
     next();
   });
   let store = null,

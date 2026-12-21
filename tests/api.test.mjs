@@ -68,6 +68,17 @@ test('HTTP workflow validates inputs, streams evidence, enforces task transition
       ).status,
       403,
     );
+    assert.equal(
+      (
+        await call(
+          '/investigate',
+          { productId: 'SKU-AURA', question: 'Investigate this product' },
+          'POST',
+          { Origin: 'not-a-valid-origin' },
+        )
+      ).status,
+      403,
+    );
     const response = await call('/investigate?stream=1', {
       productId: 'SKU-AURA',
       question: 'Investigate the return spike',

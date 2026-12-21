@@ -1,8 +1,0 @@
-{
-  "folders": [{ "path": "." }],
-  "settings": {
-    "files.exclude": { "**/node_modules": true, "**/.data": true },
-    "editor.formatOnSave": true,
-    "workbench.colorTheme": "Dark Modern"
-  }
-}
